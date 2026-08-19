@@ -1,0 +1,1684 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pakkoda Spot — Fried Chicken Done Right</title>
+  <meta name="description"
+    content="Pakkoda Spot — the loudest, crispiest fried chicken in town. Buckets, wings, combos and spicy sides. Come hungry, leave happy." />
+  <meta property="og:title" content="Pakkoda Spot — Fried Chicken Done Right" />
+  <meta property="og:description" content="Golden crispy fried chicken, wings, and combos. Order now or visit us." />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bangers&family=Barlow+Condensed:ital,wght@0,400;0,600;0,700;0,800;1,700&family=Barlow:wght@400;500;600&display=swap"
+    rel="stylesheet" />
+  <style>
+    /* ════════════════════════════════════════
+       DESIGN TOKENS
+    ════════════════════════════════════════ */
+    :root {
+      --black: #0A0A0A;
+      --charcoal: #181818;
+      --yellow: #F0A800;
+      --yellow-d: #C98F00;
+      --red: #A81800;
+      --red-l: #CC2000;
+      --cream: #F5F0DC;
+      --muted: #888;
+
+      --font-display: 'Bangers', 'Impact', cursive;
+      --font-ui: 'Barlow Condensed', sans-serif;
+      --font-body: 'Barlow', sans-serif;
+
+      --ease-snap: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* ════════════════════════════════════════
+       RESET & BASE
+    ════════════════════════════════════════ */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--black);
+      color: var(--cream);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    /* ════════════════════════════════════════
+       SCROLL REVEAL
+    ════════════════════════════════════════ */
+    .sr {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.4s var(--ease-out), transform 0.4s var(--ease-out);
+    }
+
+    .sr.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .sr-left {
+      opacity: 0;
+      transform: translateX(-32px);
+      transition: opacity 0.45s var(--ease-out), transform 0.45s var(--ease-out);
+    }
+
+    .sr-left.visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .sr-pop {
+      opacity: 0;
+      transform: scale(0.88);
+      transition: opacity 0.4s var(--ease-snap), transform 0.4s var(--ease-snap);
+    }
+
+    .sr-pop.visible {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+      .sr,
+      .sr-left,
+      .sr-pop {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+    }
+
+    /* ════════════════════════════════════════
+       NAV
+    ════════════════════════════════════════ */
+    #nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.9rem 3vw;
+      background: transparent;
+      transition: background 0.3s, box-shadow 0.3s;
+    }
+
+    #nav.scrolled {
+      background: rgba(10, 10, 10, 0.97);
+      box-shadow: 0 2px 0 var(--yellow);
+    }
+
+    .nav-brand {
+      font-family: var(--font-display);
+      font-size: 1.8rem;
+      letter-spacing: 0.06em;
+      color: var(--yellow);
+      line-height: 1;
+    }
+
+    .nav-brand span {
+      color: var(--red);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-family: var(--font-ui);
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--cream);
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--yellow);
+    }
+
+    .nav-order-btn {
+      font-family: var(--font-ui);
+      font-size: 0.82rem;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      background: var(--yellow);
+      color: var(--black);
+      border: none;
+      padding: 0.55rem 1.4rem;
+      transition: background 0.2s, transform 0.15s;
+      display: inline-block;
+    }
+
+    .nav-order-btn:hover {
+      background: var(--red);
+      color: var(--cream);
+      transform: translateY(-2px);
+    }
+
+    .nav-ham {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 4px;
+    }
+
+    .nav-ham span {
+      display: block;
+      width: 26px;
+      height: 2px;
+      background: var(--yellow);
+      transition: all 0.3s;
+    }
+
+    /* ════════════════════════════════════════
+       MOBILE MENU
+    ════════════════════════════════════════ */
+    .mob-menu {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: var(--black);
+      z-index: 200;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 2.5rem;
+      border-top: 4px solid var(--yellow);
+    }
+
+    .mob-menu.open {
+      display: flex;
+    }
+
+    .mob-menu a {
+      font-family: var(--font-display);
+      font-size: 3rem;
+      letter-spacing: 0.08em;
+      color: var(--cream);
+      transition: color 0.2s;
+    }
+
+    .mob-menu a:hover {
+      color: var(--yellow);
+    }
+
+    .mob-close {
+      position: absolute;
+      top: 1rem;
+      right: 1.5rem;
+      font-size: 2rem;
+      background: none;
+      border: none;
+      color: var(--yellow);
+      cursor: pointer;
+    }
+
+    /* ════════════════════════════════════════
+       HERO
+    ════════════════════════════════════════ */
+    #hero {
+      min-height: 100svh;
+      background: var(--black);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      padding-top: 72px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Diagonal slash divider across hero */
+    #hero::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: 55%;
+      background: var(--charcoal);
+      clip-path: polygon(8% 0, 100% 0, 100% 100%, 0 100%);
+      z-index: 0;
+    }
+
+    /* Noise / grain texture overlay */
+    #hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+      pointer-events: none;
+    }
+
+    .hero-left {
+      position: relative;
+      z-index: 2;
+      padding: 4rem 3rem 4rem 6vw;
+    }
+
+    .hero-kicker {
+      font-family: var(--font-ui);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .hero-kicker::before {
+      content: '';
+      display: block;
+      width: 2rem;
+      height: 2px;
+      background: var(--red);
+    }
+
+    .hero-headline {
+      font-family: var(--font-display);
+      font-size: clamp(4.5rem, 9vw, 8rem);
+      line-height: 0.9;
+      letter-spacing: 0.04em;
+      color: var(--cream);
+      margin-bottom: 0.25rem;
+      position: relative;
+    }
+
+    .hero-headline .hl-yellow {
+      color: var(--yellow);
+    }
+
+    .hero-headline .hl-red {
+      color: var(--red);
+    }
+
+    /* Slight rotation on "Spot" for energy */
+    .hero-headline .word-spot {
+      display: inline-block;
+      transform: rotate(-2deg);
+      transform-origin: left bottom;
+    }
+
+    .hero-sub {
+      font-family: var(--font-ui);
+      font-size: clamp(1rem, 2.2vw, 1.4rem);
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 1.25rem;
+      margin-bottom: 2.5rem;
+      max-width: 32ch;
+    }
+
+    .hero-sub strong {
+      color: var(--cream);
+    }
+
+    .hero-cta-row {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-hero {
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      letter-spacing: 0.08em;
+      background: var(--yellow);
+      color: var(--black);
+      border: none;
+      padding: 0.7rem 2rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+      position: relative;
+    }
+
+    .btn-hero::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      right: -4px;
+      width: 100%;
+      height: 100%;
+      background: var(--red);
+      z-index: -1;
+      transition: bottom 0.15s, right 0.15s;
+    }
+
+    .btn-hero:hover {
+      transform: translate(-2px, -2px);
+    }
+
+    .btn-hero:hover::after {
+      bottom: -6px;
+      right: -6px;
+    }
+
+    .btn-ghost {
+      font-family: var(--font-ui);
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--cream);
+      border-bottom: 2px solid var(--yellow);
+      padding-bottom: 2px;
+      transition: color 0.2s;
+    }
+
+    .btn-ghost:hover {
+      color: var(--yellow);
+    }
+
+    /* Floating badge */
+    .hero-badge {
+      position: absolute;
+      top: -1.5rem;
+      right: -1rem;
+      background: var(--red);
+      color: var(--cream);
+      font-family: var(--font-display);
+      font-size: 1rem;
+      letter-spacing: 0.06em;
+      padding: 0.6rem 0.9rem;
+      line-height: 1.2;
+      text-align: center;
+      transform: rotate(4deg);
+      z-index: 10;
+    }
+
+    .hero-right {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+      padding: 2rem 4vw 0;
+      height: 100%;
+    }
+
+    .hero-mascot {
+      width: min(420px, 80%);
+      position: relative;
+      filter: drop-shadow(0 0 60px rgba(240, 168, 0, 0.25));
+      animation: float 3.5s ease-in-out infinite;
+    }
+
+    @keyframes float {
+
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-14px);
+      }
+    }
+
+    /* Decorative yellow blob behind mascot */
+    .hero-blob {
+      position: absolute;
+      width: 340px;
+      height: 340px;
+      background: radial-gradient(circle, rgba(240, 168, 0, 0.18) 0%, transparent 70%);
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      border-radius: 50%;
+    }
+
+    /* Scrolling ticker strip */
+    .ticker-wrap {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--yellow);
+      overflow: hidden;
+      height: 2.8rem;
+      z-index: 5;
+    }
+
+    .ticker {
+      display: flex;
+      white-space: nowrap;
+      animation: ticker 18s linear infinite;
+      height: 100%;
+      align-items: center;
+    }
+
+    .ticker-item {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      letter-spacing: 0.1em;
+      color: var(--black);
+      padding: 0 2rem;
+    }
+
+    .ticker-sep {
+      color: var(--red);
+      font-size: 1.2rem;
+      padding: 0 0.5rem;
+    }
+
+    @keyframes ticker {
+      0% {
+        transform: translateX(0);
+      }
+
+      100% {
+        transform: translateX(-50%);
+      }
+    }
+
+    /* ════════════════════════════════════════
+       ANGLED DIVIDER
+    ════════════════════════════════════════ */
+    .angle-div {
+      width: 100%;
+      height: 80px;
+      background: var(--charcoal);
+      clip-path: polygon(0 0, 100% 100%, 100% 100%, 0 100%);
+      margin-top: -1px;
+    }
+
+    .angle-div--up {
+      clip-path: polygon(0 100%, 100% 0, 100% 100%);
+      background: var(--black);
+      height: 70px;
+    }
+
+    .angle-div--yellow {
+      background: var(--yellow);
+      height: 60px;
+      clip-path: polygon(0 0, 100% 60%, 100% 100%, 0 100%);
+    }
+
+    /* ════════════════════════════════════════
+       MENU SECTION
+    ════════════════════════════════════════ */
+    #menu {
+      background: var(--charcoal);
+      padding: 5rem 6vw 6rem;
+    }
+
+    .section-eyebrow {
+      font-family: var(--font-ui);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--yellow);
+      margin-bottom: 0.75rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .section-eyebrow::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      max-width: 60px;
+      background: var(--yellow);
+      opacity: 0.5;
+    }
+
+    .section-heading {
+      font-family: var(--font-display);
+      font-size: clamp(3rem, 6vw, 5.5rem);
+      line-height: 0.92;
+      letter-spacing: 0.04em;
+      color: var(--cream);
+    }
+
+    .section-heading .hl {
+      color: var(--yellow);
+    }
+
+    .section-heading .hl-r {
+      color: var(--red);
+    }
+
+    .menu-header {
+      margin-bottom: 3rem;
+    }
+
+    /* Category tabs */
+    .menu-tabs {
+      display: flex;
+      gap: 0;
+      margin-bottom: 3rem;
+      border-bottom: 2px solid rgba(240, 168, 0, 0.2);
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      font-family: var(--font-ui);
+      font-size: 0.88rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      background: none;
+      border: none;
+      color: var(--muted);
+      padding: 0.85rem 1.6rem;
+      position: relative;
+      transition: color 0.2s;
+      cursor: pointer;
+    }
+
+    .tab-btn::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: var(--yellow);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.25s var(--ease-out);
+    }
+
+    .tab-btn.active,
+    .tab-btn:hover {
+      color: var(--yellow);
+    }
+
+    .tab-btn.active::after,
+    .tab-btn:hover::after {
+      transform: scaleX(1);
+    }
+
+    /* Menu grid */
+    .menu-panel {
+      display: none;
+    }
+
+    .menu-panel.active {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 1px;
+      background: rgba(240, 168, 0, 0.08);
+    }
+
+    .menu-item-card {
+      background: var(--charcoal);
+      padding: 1.5rem 1.75rem;
+      display: flex;
+      align-items: flex-end;
+      gap: 1rem;
+      cursor: default;
+      transition: background 0.2s;
+      position: relative;
+    }
+
+    .menu-item-card:hover {
+      background: #1e1e1e;
+    }
+
+    .menu-item-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 3px;
+      height: 0;
+      background: var(--yellow);
+      transition: height 0.25s var(--ease-out);
+    }
+
+    .menu-item-card:hover::before {
+      height: 100%;
+    }
+
+    .menu-item-img {
+      width: 80px;
+      height: 80px;
+      flex-shrink: 0;
+      background: var(--black);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Duotone yellow/black placeholder with SVG icon */
+    .menu-item-img svg {
+      width: 44px;
+      height: 44px;
+      opacity: 0.4;
+    }
+
+    .menu-item-img::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(240, 168, 0, 0.15), rgba(168, 24, 0, 0.1));
+    }
+
+    .menu-item-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .menu-item-name {
+      font-family: var(--font-ui);
+      font-size: 1.1rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: var(--cream);
+      margin-bottom: 0.2rem;
+      transition: color 0.2s;
+    }
+
+    .menu-item-card:hover .menu-item-name {
+      color: var(--yellow);
+    }
+
+    .menu-item-desc {
+      font-family: var(--font-body);
+      font-size: 0.82rem;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    .menu-item-tag {
+      font-family: var(--font-ui);
+      font-size: 0.6rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      padding: 0.2rem 0.5rem;
+      background: var(--red);
+      color: var(--cream);
+      display: inline-block;
+      margin-top: 0.4rem;
+    }
+
+    .menu-item-price {
+      font-family: var(--font-ui);
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: var(--yellow);
+      white-space: nowrap;
+      line-height: 1;
+      text-align: right;
+    }
+
+    .menu-item-price small {
+      display: block;
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+
+    .menu-note {
+      margin-top: 2.5rem;
+      font-family: var(--font-ui);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .menu-note span {
+      color: var(--yellow);
+    }
+
+    /* ════════════════════════════════════════
+       ABOUT
+    ════════════════════════════════════════ */
+    #about {
+      background: var(--black);
+      padding: 6rem 6vw;
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+
+    .about-mascot-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Bold geometric frame behind mascot */
+    .about-mascot-frame {
+      position: relative;
+      width: 100%;
+      max-width: 420px;
+    }
+
+    .about-mascot-frame::before {
+      content: '';
+      position: absolute;
+      inset: -12px;
+      border: 3px solid var(--yellow);
+      transform: rotate(3deg);
+      z-index: 0;
+    }
+
+    .about-mascot-frame::after {
+      content: 'SINCE 2022';
+      position: absolute;
+      bottom: -1.5rem;
+      right: -1.5rem;
+      background: var(--red);
+      color: var(--cream);
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      letter-spacing: 0.1em;
+      padding: 0.5rem 0.9rem;
+      z-index: 2;
+      transform: rotate(-2deg);
+    }
+
+    .about-mascot-img {
+      width: 100%;
+      position: relative;
+      z-index: 1;
+      background: var(--charcoal);
+    }
+
+    .about-content {}
+
+    .about-content .section-eyebrow {
+      margin-bottom: 1rem;
+    }
+
+    .about-content .section-heading {
+      margin-bottom: 1.75rem;
+    }
+
+    .about-body {
+      font-family: var(--font-body);
+      font-size: 1.05rem;
+      color: rgba(245, 240, 220, 0.75);
+      line-height: 1.8;
+      max-width: 52ch;
+    }
+
+    .about-body+.about-body {
+      margin-top: 1.1rem;
+    }
+
+    .about-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: rgba(240, 168, 0, 0.15);
+      margin-top: 3rem;
+    }
+
+    .about-stat {
+      background: var(--charcoal);
+      padding: 1.25rem 1.5rem;
+      text-align: center;
+    }
+
+    .about-stat-num {
+      font-family: var(--font-display);
+      font-size: 2.5rem;
+      color: var(--yellow);
+      letter-spacing: 0.04em;
+      line-height: 1;
+    }
+
+    .about-stat-label {
+      font-family: var(--font-ui);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 0.3rem;
+    }
+
+    /* ════════════════════════════════════════
+       GALLERY STRIP
+    ════════════════════════════════════════ */
+    #gallery {
+      background: var(--charcoal);
+      padding: 5rem 6vw;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: 1.6fr 1fr 1fr;
+      grid-template-rows: 280px 200px;
+      gap: 6px;
+      margin-top: 2.5rem;
+    }
+
+    .gal-item {
+      overflow: hidden;
+      position: relative;
+      background: var(--black);
+    }
+
+    .gal-item--tall {
+      grid-row: 1 / 3;
+    }
+
+    .gal-item--wide {
+      grid-column: 2 / 4;
+    }
+
+    /* Duotone yellow/black placeholder block */
+    .gal-placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #1a1200 0%, #0A0A0A 100%);
+      position: relative;
+      transition: transform 0.5s var(--ease-out);
+    }
+
+    .gal-item:hover .gal-placeholder {
+      transform: scale(1.04);
+    }
+
+    .gal-placeholder::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(240, 168, 0, 0.12) 0%, rgba(168, 24, 0, 0.08) 100%);
+    }
+
+    .gal-icon {
+      position: relative;
+      z-index: 1;
+      opacity: 0.18;
+    }
+
+    .gal-icon svg {
+      width: 80px;
+      height: 80px;
+    }
+
+    .gal-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(240, 168, 0, 0.0);
+      display: flex;
+      align-items: flex-end;
+      padding: 1rem 1.25rem;
+      transition: background 0.3s;
+    }
+
+    .gal-item:hover .gal-overlay {
+      background: rgba(240, 168, 0, 0.08);
+    }
+
+    .gal-caption {
+      font-family: var(--font-ui);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(245, 240, 220, 0.7);
+      opacity: 0;
+      transform: translateY(6px);
+      transition: opacity 0.25s, transform 0.25s;
+    }
+
+    .gal-item:hover .gal-caption {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ════════════════════════════════════════
+       CONTACT / VISIT US
+    ════════════════════════════════════════ */
+    #contact {
+      background: var(--black);
+      padding: 6rem 6vw;
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 4rem;
+      align-items: start;
+    }
+
+    .contact-left .section-heading {
+      margin-bottom: 2.5rem;
+    }
+
+    .contact-info-block {
+      margin-bottom: 2rem;
+    }
+
+    .contact-label {
+      font-family: var(--font-ui);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--yellow);
+      margin-bottom: 0.4rem;
+    }
+
+    .contact-value {
+      font-family: var(--font-ui);
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--cream);
+      line-height: 1.5;
+    }
+
+    .contact-value a {
+      color: var(--cream);
+      transition: color 0.2s;
+    }
+
+    .contact-value a:hover {
+      color: var(--yellow);
+    }
+
+    .hours-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 0.5rem;
+    }
+
+    .hours-table td {
+      font-family: var(--font-ui);
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 0.4rem 0;
+      border-bottom: 1px solid rgba(240, 168, 0, 0.1);
+      color: rgba(245, 240, 220, 0.75);
+    }
+
+    .hours-table td:last-child {
+      text-align: right;
+      color: var(--cream);
+    }
+
+    .social-row {
+      display: flex;
+      gap: 1rem;
+      margin-top: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .social-btn {
+      font-family: var(--font-ui);
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      padding: 0.6rem 1.2rem;
+      border: 2px solid;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .social-btn--ig {
+      border-color: var(--yellow);
+      color: var(--yellow);
+    }
+
+    .social-btn--ig:hover {
+      background: var(--yellow);
+      color: var(--black);
+    }
+
+    .social-btn--wa {
+      border-color: #25D366;
+      color: #25D366;
+    }
+
+    .social-btn--wa:hover {
+      background: #25D366;
+      color: var(--black);
+    }
+
+    .contact-map {
+      position: sticky;
+      top: 90px;
+    }
+
+    .map-frame {
+      width: 100%;
+      height: 380px;
+      overflow: hidden;
+      border: 2px solid rgba(240, 168, 0, 0.25);
+      position: relative;
+    }
+
+    .map-frame iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      filter: grayscale(1) invert(1) brightness(0.9) contrast(1.1);
+    }
+
+    .map-badge {
+      position: absolute;
+      top: -1rem;
+      right: -1rem;
+      background: var(--yellow);
+      color: var(--black);
+      font-family: var(--font-display);
+      font-size: 1rem;
+      letter-spacing: 0.06em;
+      padding: 0.5rem 0.9rem;
+      transform: rotate(2deg);
+    }
+
+    .tap-to-call {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-top: 1rem;
+      background: var(--red);
+      padding: 0.85rem 1.25rem;
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      letter-spacing: 0.06em;
+      color: var(--cream);
+      transition: background 0.2s;
+      width: 100%;
+      justify-content: center;
+      border: none;
+    }
+
+    .tap-to-call:hover {
+      background: var(--red-l);
+    }
+
+    .tap-to-call svg {
+      flex-shrink: 0;
+    }
+
+    /* ════════════════════════════════════════
+       FOOTER
+    ════════════════════════════════════════ */
+    footer {
+      background: var(--black);
+      border-top: 3px solid var(--yellow);
+      padding: 2.5rem 6vw;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .footer-brand-col {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+    }
+
+    .footer-rooster {
+      width: 52px;
+      height: 52px;
+      object-fit: contain;
+      filter: grayscale(1) brightness(0.6);
+    }
+
+    .footer-name {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      letter-spacing: 0.06em;
+      color: var(--yellow);
+      line-height: 1;
+    }
+
+    .footer-tagline {
+      font-family: var(--font-ui);
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 0.2rem;
+    }
+
+    .footer-copy {
+      font-family: var(--font-ui);
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(136, 136, 136, 0.45);
+    }
+
+    /* ════════════════════════════════════════
+       RESPONSIVE
+    ════════════════════════════════════════ */
+    @media (max-width: 960px) {
+      #nav {
+        padding: 0.9rem 1.5rem;
+      }
+
+      .nav-links,
+      .nav-order-btn {
+        display: none;
+      }
+
+      .nav-ham {
+        display: flex;
+      }
+
+      #hero {
+        grid-template-columns: 1fr;
+        min-height: auto;
+      }
+
+      #hero::after {
+        display: none;
+      }
+
+      .hero-right {
+        order: -1;
+        padding: 6rem 4vw 0;
+        justify-content: flex-end;
+        align-items: flex-start;
+        height: auto;
+      }
+
+      .hero-mascot {
+        width: min(260px, 55%);
+        animation: none;
+      }
+
+      .hero-left {
+        padding: 2.5rem 1.5rem 5rem;
+      }
+
+      #about {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+      }
+
+      .about-mascot-frame {
+        max-width: 300px;
+        margin: 0 auto;
+      }
+
+      .about-stats {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      #contact {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+      }
+
+      .contact-map {
+        position: static;
+      }
+
+      .gallery-grid {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: 200px 200px 180px;
+      }
+
+      .gal-item--tall {
+        grid-row: auto;
+        grid-column: 1 / 3;
+      }
+
+      .gal-item--wide {
+        grid-column: auto;
+      }
+
+      footer {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1.25rem;
+        padding: 2rem 1.5rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hero-headline {
+        font-size: clamp(3.8rem, 14vw, 5.5rem);
+      }
+
+      .menu-tabs {
+        gap: 0;
+      }
+
+      .tab-btn {
+        padding: 0.75rem 1rem;
+        font-size: 0.78rem;
+      }
+
+      .about-stats {
+        grid-template-columns: 1fr;
+      }
+
+      .about-stat {
+        text-align: left;
+      }
+
+      .map-frame {
+        height: 260px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ═══ NAV ═══ -->
+  <nav id="nav" role="navigation" aria-label="Main navigation">
+    <a class="nav-brand" href="#hero">PAKKODA<span>SPOT</span></a>
+    <ul class="nav-links">
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Visit Us</a></li>
+    </ul>
+    <a class="nav-order-btn" href="#contact" id="nav-visit-btn">Visit Us</a>
+    <div class="nav-ham" id="ham-btn" role="button" tabindex="0" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </div>
+  </nav>
+
+  <!-- ═══ MOBILE MENU ═══ -->
+  <div class="mob-menu" id="mob-menu" role="dialog" aria-label="Navigation" aria-modal="true">
+    <button class="mob-close" id="mob-close" aria-label="Close">&#x2715;</button>
+    <a href="#menu" class="mob-link">Menu</a>
+    <a href="#about" class="mob-link">About</a>
+    <a href="#contact" class="mob-link">Visit Us</a>
+  </div>
+
+  <!-- ═══════ HERO ═══════ -->
+  <section id="hero" aria-label="Hero">
+    <div class="hero-left">
+      <div class="hero-kicker sr">Beach Road &bull; Nagercoil</div>
+      <h1 class="hero-headline sr" style="transition-delay:0.06s">
+        <span class="hl-yellow">PAKKODA</span><br />
+        <span class="word-spot hl-red">SPOT</span>
+      </h1>
+      <p class="hero-sub sr" style="transition-delay:0.13s">
+        <strong>Crispy &bull; Fresh &bull; Flavorful</strong><br />
+        Freshly Marinated &amp; Fried to Perfection.
+      </p>
+      <div class="hero-cta-row sr" style="transition-delay:0.2s">
+        <a class="btn-hero" href="#menu" id="hero-view-menu">
+          View Menu
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"
+            aria-hidden="true">
+            <path d="M5 12h14M12 5l7 7-7 7" />
+          </svg>
+        </a>
+        <a class="btn-ghost" href="#contact" id="hero-visit-link">Find Us</a>
+      </div>
+    </div>
+
+    <div class="hero-right" style="padding-top: 5rem;">
+      <div class="hero-blob" aria-hidden="true"></div>
+      <div class="hero-badge" aria-hidden="true" style="top: 2rem; right: 2rem;">TASTE<br />BRINGS<br />YOU BACK</div>
+      <video class="hero-mascot sr-pop" src="video_1.mp4" autoplay loop muted playsinline
+        style="border-radius:12px; border:4px solid var(--yellow); box-shadow: 0 0 40px rgba(240,168,0,0.3); transition-delay:0.1s; object-fit: cover; width: 100%; aspect-ratio: 4/5;"></video>
+    </div>
+
+    <!-- Scrolling ticker -->
+    <div class="ticker-wrap" aria-hidden="true">
+      <div class="ticker">
+        <!-- Duplicate for seamless loop -->
+        <span class="ticker-item">CHICKEN PAKODA</span><span class="ticker-sep">★</span>
+        <span class="ticker-item">LEG PIECE</span><span class="ticker-sep">★</span>
+        <span class="ticker-item">LOLLIPOP</span><span class="ticker-sep">★</span>
+        <span class="ticker-item">CHICKEN PAKODA</span><span class="ticker-sep">★</span>
+        <span class="ticker-item">LEG PIECE</span><span class="ticker-sep">★</span>
+        <span class="ticker-item">LOLLIPOP</span><span class="ticker-sep">★</span>
+        <span class="ticker-item">CHICKEN PAKODA</span><span class="ticker-sep">★</span>
+        <span class="ticker-item">LEG PIECE</span><span class="ticker-sep">★</span>
+        <span class="ticker-item">LOLLIPOP</span><span class="ticker-sep">★</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Angled divider -->
+  <div class="angle-div" aria-hidden="true"></div>
+
+  <!-- ═══════ MENU ═══════ -->
+  <section id="menu" aria-label="Menu">
+    <div class="menu-header">
+      <div class="section-eyebrow sr">What We Serve</div>
+      <h2 class="section-heading sr" style="transition-delay:0.08s">
+        THE <span class="hl">MENU</span><span class="hl-r">.</span>
+      </h2>
+    </div>
+
+    <div class="menu-panel active" style="display: flex; flex-direction: column; gap: 1rem; background: none; border: none; padding: 0;">
+      <div class="menu-item-card">
+        <div class="menu-item-img" aria-hidden="true" style="padding: 0;">
+          <video src="video_2.mp4" autoplay loop muted playsinline
+            style="width: 100%; height: 100%; object-fit: cover; opacity: 0.8;"></video>
+        </div>
+        <div class="menu-item-info">
+          <div class="menu-item-name">Crispy Chicken Pakoda</div>
+          <div class="menu-item-desc">Freshly marinated bite-sized pieces, deep-fried with secret spices.</div>
+          <span class="menu-item-tag">Bestseller</span>
+        </div>
+        <div class="menu-item-price">&#8377;99<small>per portion</small></div>
+      </div>
+
+      <div class="menu-item-card">
+        <div class="menu-item-img" aria-hidden="true" style="padding: 0;">
+          <video src="video_2.mp4" autoplay loop muted playsinline
+            style="width: 100%; height: 100%; object-fit: cover; opacity: 0.8;"></video>
+        </div>
+        <div class="menu-item-info">
+          <div class="menu-item-name">Spicy Chicken Pakoda</div>
+          <div class="menu-item-desc">Extra hot, extra crispy. Best enjoyed hot.</div>
+          <span class="menu-item-tag">🌶 Hot</span>
+        </div>
+        <div class="menu-item-price">&#8377;99<small>per portion</small></div>
+      </div>
+
+      <div class="menu-item-card">
+        <div class="menu-item-img" aria-hidden="true" style="padding: 0;">
+          <img src="img_gallery1.png" style="width: 100%; height: 100%; object-fit: cover; opacity: 0.8;" />
+        </div>
+        <div class="menu-item-info">
+          <div class="menu-item-name">Classic Leg Piece</div>
+          <div class="menu-item-desc">Juicy chicken leg piece fried to golden perfection.</div>
+          <span class="menu-item-tag">Crowd Fav</span>
+        </div>
+        <div class="menu-item-price">&#8377;99<small>1 piece</small></div>
+      </div>
+
+      <div class="menu-item-card">
+        <div class="menu-item-img" aria-hidden="true" style="padding: 0;">
+          <video src="video_3.mp4" autoplay loop muted playsinline
+            style="width: 100%; height: 100%; object-fit: cover; opacity: 0.8;"></video>
+        </div>
+        <div class="menu-item-info">
+          <div class="menu-item-name">Chicken Lollipop</div>
+          <div class="menu-item-desc">Frenched chicken winglet, batter fried. Crunchy outside, tender inside.</div>
+          <span class="menu-item-tag">Bestseller</span>
+        </div>
+        <div class="menu-item-price">&#8377;99<small>6 pieces</small></div>
+      </div>
+    </div>
+
+    <p class="menu-note">Taste brings you back &mdash; <span>Freshly Marinated &amp; Fried to Perfection</span>.</p>
+  </section>
+
+  <!-- Angled divider -->
+  <div class="angle-div--up" aria-hidden="true"></div>
+
+  <!-- ═══════ ABOUT ═══════ -->
+  <section id="about" aria-label="About Pakkoda Spot">
+    <div class="about-mascot-wrap sr-left">
+      <div class="about-mascot-frame">
+        <img class="about-mascot-img" src="img_story.png" alt="Pakkoda Spot - Taste brings you back" loading="lazy"
+          style="aspect-ratio: 1; object-fit: cover;" />
+      </div>
+    </div>
+    <div class="about-content">
+      <div class="section-eyebrow sr">Our Story</div>
+      <h2 class="section-heading sr" style="transition-delay:0.08s">
+        WE FRIED.<br />
+        <span class="hl">YOU LOVED.</span><br />
+        <span class="hl-r">WE STAYED.</span>
+      </h2>
+      <p class="about-body sr" style="transition-delay:0.16s">
+        Taste brings you back ❤️. We serve the kind of fried chicken that stops you mid-bite — the crunch you hear
+        across the table, the flavour that keeps you coming back.
+      </p>
+      <p class="about-body sr" style="transition-delay:0.22s">
+        Freshly Marinated &amp; Fried to Perfection. No shortcuts. Every piece is marinated overnight and fried fresh to
+        order. We're not trying to be everywhere — just really, really good where we are.
+      </p>
+      <div class="about-stats sr" style="transition-delay:0.28s" aria-label="Key facts">
+        <div class="about-stat">
+          <div class="about-stat-num">50K+</div>
+          <div class="about-stat-label">Pieces Fried</div>
+        </div>
+        <div class="about-stat">
+          <div class="about-stat-num">4.8★</div>
+          <div class="about-stat-label">Avg Rating</div>
+        </div>
+        <div class="about-stat">
+          <div class="about-stat-num">3 Yrs</div>
+          <div class="about-stat-label">Running Strong</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════ GALLERY ═══════ -->
+  <section id="gallery" aria-label="Food gallery">
+    <div class="section-eyebrow sr">Fresh From the Fryer</div>
+    <h2 class="section-heading sr" style="transition-delay:0.08s">
+      LOOK AT <span class="hl">THIS.</span>
+    </h2>
+    <div class="gallery-grid">
+      <div class="gal-item gal-item--tall sr-left">
+        <video src="video_2.mp4" autoplay loop muted playsinline
+          style="width: 100%; height: 100%; object-fit: cover;"></video>
+        <div class="gal-overlay">
+          <span class="gal-caption">Freshly Fried</span>
+        </div>
+      </div>
+      <div class="gal-item sr" style="transition-delay:0.1s">
+        <video src="video_3.mp4" autoplay loop muted playsinline
+          style="width: 100%; height: 100%; object-fit: cover;"></video>
+        <div class="gal-overlay"><span class="gal-caption">Crispy Lollipop</span></div>
+      </div>
+      <div class="gal-item sr" style="transition-delay:0.18s">
+        <video src="video_4.mp4" autoplay loop muted playsinline
+          style="width: 100%; height: 100%; object-fit: cover;"></video>
+        <div class="gal-overlay"><span class="gal-caption">Leg Piece</span></div>
+      </div>
+      <div class="gal-item gal-item--wide sr" style="transition-delay:0.14s">
+        <video src="video_5.mp4" autoplay loop muted playsinline
+          style="width: 100%; height: 100%; object-fit: cover;"></video>
+        <div class="gal-overlay"><span class="gal-caption">Hot & Flavorful</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════ CONTACT ═══════ -->
+  <section id="contact" aria-label="Contact and Location">
+    <div class="contact-left">
+      <div class="section-eyebrow sr">Come Find Us</div>
+      <h2 class="section-heading sr" style="transition-delay:0.08s">
+        VISIT <span class="hl">US.</span>
+      </h2>
+
+      <div class="contact-info-block sr" style="transition-delay:0.14s">
+        <div class="contact-label">Address</div>
+        <div class="contact-value">
+          Beach road junction, Camp road<br />
+          Nagercoil — 629001
+        </div>
+      </div>
+
+      <div class="contact-info-block sr" style="transition-delay:0.18s">
+        <div class="contact-label">Call Us</div>
+        <div class="contact-value">
+          <a href="tel:+918000000000">+91 80 0000 0000</a>
+        </div>
+      </div>
+
+      <div class="contact-info-block sr" style="transition-delay:0.22s">
+        <div class="contact-label">Hours</div>
+        <table class="hours-table" aria-label="Opening hours">
+          <tbody>
+            <tr>
+              <td>Mon &ndash; Thu</td>
+              <td>11 am &ndash; 11 pm</td>
+            </tr>
+            <tr>
+              <td>Fri &ndash; Sat</td>
+              <td>11 am &ndash; Midnight</td>
+            </tr>
+            <tr>
+              <td>Sunday</td>
+              <td>12 pm &ndash; 10 pm</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="social-row sr" style="transition-delay:0.26s">
+        <a class="social-btn social-btn--ig" href="#" id="contact-instagram-link" aria-label="Follow us on Instagram">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+            aria-hidden="true">
+            <rect x="2" y="2" width="20" height="20" rx="5" />
+            <circle cx="12" cy="12" r="5" />
+            <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+          </svg>
+          Instagram
+        </a>
+        <a class="social-btn social-btn--wa" href="https://wa.me/918000000000" id="contact-whatsapp-link"
+          aria-label="Chat on WhatsApp">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+            aria-hidden="true">
+            <path
+              d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z" />
+          </svg>
+          WhatsApp
+        </a>
+      </div>
+    </div>
+
+    <div class="contact-map sr-pop" style="transition-delay:0.2s">
+      <div class="map-frame">
+        <iframe
+          src="https://www.google.com/maps?q=Beach+road+junction,+Camp+road+,+Nagercoil&output=embed"
+          title="Pakkoda Spot location — Nagercoil" loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          aria-label="Map showing Pakkoda Spot in Nagercoil"></iframe>
+        <div class="map-badge" aria-hidden="true">WE'RE HERE!</div>
+      </div>
+      <a class="tap-to-call" href="tel:+918000000000" id="contact-call-btn" aria-label="Call Pakkoda Spot">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+          aria-hidden="true">
+          <path
+            d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.7 12.1 19.79 19.79 0 01.67 3.51 2 2 0 012.65 1.32h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.91 9a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0121 15.1l.01 1.82z" />
+        </svg>
+        Tap to Call
+      </a>
+    </div>
+  </section>
+
+  <!-- ═══════ FOOTER ═══════ -->
+  <footer>
+    <div class="footer-brand-col">
+      <img class="footer-rooster" src="rooster.png" alt="" aria-hidden="true" loading="lazy" />
+      <div>
+        <p class="footer-name">PAKKODA SPOT</p>
+        <p class="footer-tagline">Fried Chicken Done Right</p>
+      </div>
+    </div>
+    <nav aria-label="Footer links">
+      <a class="social-btn social-btn--ig" href="#" style="font-size:0.65rem;padding:0.4rem 0.9rem;">Instagram</a>
+    </nav>
+    <p class="footer-copy">&copy; 2025 Pakkoda Spot. All rights reserved.</p>
+  </footer>
+
+  <script>
+    // ── Scroll Reveal ──
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+    }, { threshold: 0.07 });
+    document.querySelectorAll('.sr, .sr-left, .sr-pop').forEach(el => obs.observe(el));
+
+    // ── Navbar tint on scroll ──
+    const navEl = document.getElementById('nav');
+    window.addEventListener('scroll', () => navEl.classList.toggle('scrolled', window.scrollY > 60), { passive: true });
+
+    // ── Mobile menu ──
+    const ham = document.getElementById('ham-btn');
+    const mob = document.getElementById('mob-menu');
+    const mc = document.getElementById('mob-close');
+    function openMob() { mob.classList.add('open'); ham.setAttribute('aria-expanded', 'true'); document.body.style.overflow = 'hidden'; }
+    function closeMob() { mob.classList.remove('open'); ham.setAttribute('aria-expanded', 'false'); document.body.style.overflow = ''; }
+    ham.addEventListener('click', openMob);
+    ham.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openMob(); } });
+    mc.addEventListener('click', closeMob);
+    document.querySelectorAll('.mob-link').forEach(l => l.addEventListener('click', closeMob));
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMob(); });
+
+    // ── Menu tabs ──
+    const tabs = document.querySelectorAll('.tab-btn');
+    const panels = document.querySelectorAll('.menu-panel');
+
+    tabs.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.tab;
+        tabs.forEach(b => { b.classList.remove('active'); b.setAttribute('aria-selected', 'false'); });
+        panels.forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        btn.setAttribute('aria-selected', 'true');
+        document.getElementById('tab-' + target).classList.add('active');
+      });
+    });
+  </script>
+</body>
+
+</html>
