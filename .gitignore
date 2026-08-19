@@ -1,0 +1,4 @@
+.windsurf/
+.gemini/
+__pycache__/
+*.log
