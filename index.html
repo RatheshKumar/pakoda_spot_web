@@ -2,14 +2,85 @@
 <html lang="en">
 
 <head>
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-XXXXXXX');</script>
+  <!-- End Google Tag Manager -->
+  <!-- Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-XXXXXXXXXX');
+  </script>
   <meta charset="UTF-8" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Pakkoda Spot — Fried Chicken Done Right</title>
-  <meta name="description"
-    content="Pakkoda Spot — the loudest, crispiest fried chicken in town. Buckets, wings, combos and spicy sides. Come hungry, leave happy." />
-  <meta property="og:title" content="Pakkoda Spot — Fried Chicken Done Right" />
-  <meta property="og:description" content="Golden crispy fried chicken, wings, and combos. Order now or visit us." />
+  
+  <!-- Primary Meta Tags -->
+  <meta name="description" content="Pakkoda Spot — the loudest, crispiest fried chicken in town. Buckets, wings, combos and spicy sides. Come hungry, leave happy." />
+  <meta name="keywords" content="fried chicken, chicken wings, spicy sides, chicken buckets, best fried chicken, fast food, Pakkoda Spot" />
+  <meta name="author" content="Pakkoda Spot" />
+  <meta name="robots" content="index, follow" />
+  <meta name="language" content="English" />
+  <meta name="theme-color" content="#F0A800" />
+  
+  <!-- Open Graph / Facebook -->
   <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://www.pakkodaspot.com/" />
+  <meta property="og:title" content="Pakkoda Spot — Fried Chicken Done Right" />
+  <meta property="og:description" content="Golden crispy fried chicken, wings, and combos. Order now or visit us for the loudest, crispiest fried chicken in town." />
+  <meta property="og:image" content="https://www.pakkodaspot.com/og-image.jpg" />
+  <meta property="og:site_name" content="Pakkoda Spot" />
+  <meta property="og:locale" content="en_US" />
+
+  <!-- Twitter -->
+  <meta property="twitter:card" content="summary_large_image" />
+  <meta property="twitter:url" content="https://www.pakkodaspot.com/" />
+  <meta property="twitter:title" content="Pakkoda Spot — Fried Chicken Done Right" />
+  <meta property="twitter:description" content="Golden crispy fried chicken, wings, and combos. Order now or visit us for the loudest, crispiest fried chicken in town." />
+  <meta property="twitter:image" content="https://www.pakkodaspot.com/og-image.jpg" />
+
+  <!-- Canonical Link -->
+  <link rel="canonical" href="https://www.pakkodaspot.com/" />
+
+  <!-- Structured Data / JSON-LD for Local Business -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Restaurant",
+    "name": "Pakkoda Spot",
+    "image": "https://www.pakkodaspot.com/og-image.jpg",
+    "description": "The loudest, crispiest fried chicken in town. Buckets, wings, combos and spicy sides.",
+    "servesCuisine": "Fried Chicken",
+    "priceRange": "$$",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "123 Crispy Lane",
+      "addressLocality": "Foodville",
+      "addressRegion": "NY",
+      "postalCode": "10001",
+      "addressCountry": "US"
+    },
+    "telephone": "+1-555-0198",
+    "url": "https://www.pakkodaspot.com",
+    "openingHoursSpecification": [
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+        "opens": "11:00",
+        "closes": "23:00"
+      }
+    ]
+  }
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -1327,6 +1398,10 @@
 </head>
 
 <body>
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-XXXXXXX"
+  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
 
   <!-- ═══ NAV ═══ -->
   <nav id="nav" role="navigation" aria-label="Main navigation">
@@ -1350,6 +1425,7 @@
     <a href="#contact" class="mob-link">Visit Us</a>
   </div>
 
+  <main>
   <!-- ═══════ HERO ═══════ -->
   <section id="hero" aria-label="Hero">
     <div class="hero-left">
@@ -1410,13 +1486,14 @@
       </h2>
     </div>
 
-    <div class="menu-panel active" style="display: flex; flex-direction: column; gap: 1rem; background: none; border: none; padding: 0;">
+    <div class="menu-panel active"
+      style="display: flex; flex-direction: column; gap: 1rem; background: none; border: none; padding: 0;">
       <div class="menu-item-card">
         <div class="menu-item-img" aria-hidden="true" style="padding: 0;">
-          <img src="img_gallery2.png" style="width: 100%; height: 100%; object-fit: cover; opacity: 0.8;" />
+          <img src="img_gallery2.png" alt="Crispy Chicken Pakoda - Bite-sized pieces" style="width: 100%; height: 100%; object-fit: cover; opacity: 0.8;" />
         </div>
         <div class="menu-item-info">
-          <div class="menu-item-name">Crispy Chicken Pakoda</div>
+          <h3 class="menu-item-name">Crispy Chicken Pakoda</h3>
           <div class="menu-item-desc">Freshly marinated bite-sized pieces, deep-fried with secret spices.</div>
           <span class="menu-item-tag">Bestseller</span>
         </div>
@@ -1425,10 +1502,10 @@
 
       <div class="menu-item-card">
         <div class="menu-item-img" aria-hidden="true" style="padding: 0;">
-          <img src="img_gallery3.png" style="width: 100%; height: 100%; object-fit: cover; opacity: 0.8;" />
+          <img src="img_gallery3.png" alt="Spicy Chicken Pakoda - Extra hot and crispy" style="width: 100%; height: 100%; object-fit: cover; opacity: 0.8;" />
         </div>
         <div class="menu-item-info">
-          <div class="menu-item-name">Spicy Chicken Pakoda</div>
+          <h3 class="menu-item-name">Spicy Chicken Pakoda</h3>
           <div class="menu-item-desc">Extra hot, extra crispy. Best enjoyed hot.</div>
           <span class="menu-item-tag">🌶 Hot</span>
         </div>
@@ -1437,10 +1514,10 @@
 
       <div class="menu-item-card">
         <div class="menu-item-img" aria-hidden="true" style="padding: 0;">
-          <img src="img_gallery1.png" style="width: 100%; height: 100%; object-fit: cover; opacity: 0.8;" />
+          <img src="img_gallery1.png" alt="Classic Leg Piece - Juicy and golden fried" style="width: 100%; height: 100%; object-fit: cover; opacity: 0.8;" />
         </div>
         <div class="menu-item-info">
-          <div class="menu-item-name">Classic Leg Piece</div>
+          <h3 class="menu-item-name">Classic Leg Piece</h3>
           <div class="menu-item-desc">Juicy chicken leg piece fried to golden perfection.</div>
           <span class="menu-item-tag">Crowd Fav</span>
         </div>
@@ -1449,10 +1526,10 @@
 
       <div class="menu-item-card">
         <div class="menu-item-img" aria-hidden="true" style="padding: 0;">
-          <img src="img_gallery2.png" style="width: 100%; height: 100%; object-fit: cover; opacity: 0.8;" />
+          <img src="img_gallery2.png" alt="Chicken Lollipop - Crunchy outside, tender inside" style="width: 100%; height: 100%; object-fit: cover; opacity: 0.8;" />
         </div>
         <div class="menu-item-info">
-          <div class="menu-item-name">Chicken Lollipop</div>
+          <h3 class="menu-item-name">Chicken Lollipop</h3>
           <div class="menu-item-desc">Frenched chicken winglet, batter fried. Crunchy outside, tender inside.</div>
           <span class="menu-item-tag">Bestseller</span>
         </div>
@@ -1605,10 +1682,8 @@
 
     <div class="contact-map sr-pop" style="transition-delay:0.2s">
       <div class="map-frame">
-        <iframe
-          src="https://www.google.com/maps?q=Beach+road+junction,+Camp+road+,+Nagercoil&output=embed"
-          title="Pakkoda Spot location — Nagercoil" loading="lazy"
-          referrerpolicy="no-referrer-when-downgrade"
+        <iframe src="https://www.google.com/maps?q=Beach+road+junction,+Camp+road+,+Nagercoil&output=embed"
+          title="Pakkoda Spot location — Nagercoil" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
           aria-label="Map showing Pakkoda Spot in Nagercoil"></iframe>
         <div class="map-badge" aria-hidden="true">WE'RE HERE!</div>
       </div>
@@ -1622,6 +1697,7 @@
       </a>
     </div>
   </section>
+  </main>
 
   <!-- ═══════ FOOTER ═══════ -->
   <footer>
